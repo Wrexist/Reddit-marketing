@@ -22,24 +22,25 @@ const C = {
 // CAMPAIGN CONFIG — from the marketing playbook
 const REPLY_RULES = `Rules for every draft:
 (1) NEVER include a link or URL of any kind.
-(2) Answer the person's actual question first with genuinely useful, specific content. If recommending games, honestly recommend 1-2 OTHER real games before ours, and only mention ours if truly relevant to what they asked.
+(2) Answer the person's actual question first with genuinely useful, specific content. If recommending games, honestly recommend 1-2 OTHER real games first (use the competitor list provided, or a better fit you know), and only mention ours if it truly fits what they asked.
 (3) Disclose bias naturally when mentioning our game, e.g. "i built this one so obviously biased, but".
-(4) Write casually like a real redditor talking to a friend: lowercase is fine, plain words, no marketing language, no exclamation marks, no em-dashes, no "game-changer" type phrases.
+(4) Write casually like a real redditor talking to a friend: lowercase is fine, plain words, no marketing language, no exclamation marks, no em-dashes, no "game-changer" type phrases. Match the tone of the subreddit.
 (5) Keep it under 110 words.
 (6) If our game is NOT genuinely relevant, set mentions_game false and write a purely helpful reply with zero product mention. These build the account and are valuable.`;
 
 const GAMES = {
   singularity: {
-    name: "Singularity Inc",
+    name: "Singularity",
     short: "Singularity",
     color: "#B48CFF",
     pitch:
-      "Premium AI-lab tycoon sim on iOS. You run the intelligence explosion: three-resource economy with real tradeoffs, prestige system framed as paradigm shifts, 2.5D world. One-time purchase, no ads, no timers, no predatory IAP. Live on the App Store.",
-    subreddits: ["incremental_games", "tycoon", "iosgaming", "singularity", "artificial", "ArtificialInteligence"],
+      "Premium AI-compute tycoon / incremental game. You grow a single rented server closet into a planet-scale compute cluster, running the intelligence explosion: a three-resource economy with real tradeoffs and a prestige system framed as paradigm shifts. One-time purchase, no ads, no timers, no predatory IAP.",
+    competitors: ["Universal Paperclips", "Kittens Game", "A Dark Room"],
+    subreddits: ["incremental_games", "tycoon", "iosgaming", "AndroidGaming", "singularity", "artificial"],
     keywords: [
-      "idle game", "tycoon", "incremental", "games like universal paperclips",
-      "ai game", "premium ios", "no ads", "recommend", "intelligence explosion",
-      "recursive self-improvement", "agi game", "paperclips",
+      "idle game", "incremental game", "tycoon", "games like universal paperclips",
+      "paperclips", "ai game", "agi game", "premium ios", "no ads", "recommend",
+      "intelligence explosion", "recursive self-improvement",
     ],
   },
   silicon: {
@@ -48,10 +49,11 @@ const GAMES = {
     color: "#5BB8F5",
     pitch:
       "Premium isometric tech-company tycoon on iOS ($8.99, cosmetic DLC only, no ads or timers). Signature feature: a parametric device engine, so every phone/device is generated live from the player's spec choices instead of fixed sprites. Deep management sim: R&D tradeoffs, supply chains, product lines.",
-    subreddits: ["tycoon", "BaseBuildingGames", "managementgames", "iosgaming", "incremental_games"],
+    competitors: ["Game Dev Tycoon", "Software Inc", "Mad Games Tycoon 2"],
+    subreddits: ["tycoon", "BaseBuildingGames", "managementgames", "iosgaming", "AndroidGaming", "incremental_games"],
     keywords: [
       "games like game dev tycoon", "tycoon", "management game", "business sim",
-      "premium mobile", "recommend", "capitalism lab", "sim game ios",
+      "premium mobile", "recommend", "capitalism lab", "sim game ios", "company simulator",
     ],
   },
   deep_life: {
@@ -59,11 +61,64 @@ const GAMES = {
     short: "Deep Life",
     color: "#4FD1A5",
     pitch:
-      "Life simulator positioned against BitLife on DEPTH: choices compound across decades instead of ending when the event popup closes.",
-    subreddits: ["BitLifeApp", "SimulationGames", "gamingsuggestions", "iosgaming"],
+      "A life simulator positioned against BitLife on DEPTH: choices compound across decades instead of ending when the event popup closes. 20+ real career paths, a dynamic stock market you can build wealth in, multi-generation family trees, and an underground economy for the risky path. Mobile, built in Expo/TypeScript.",
+    competitors: ["BitLife", "InstLife", "Alter Ego"],
+    subreddits: ["BitLifeApp", "SimulationGames", "gamingsuggestions", "iosgaming", "AndroidGaming"],
     keywords: [
       "bitlife", "life simulator", "life sim", "games like bitlife",
       "bitlife alternative", "bitlife boring", "text based life", "recommend",
+    ],
+  },
+  dynasty: {
+    name: "Dynasty Manager",
+    short: "Dynasty",
+    color: "#7FD858",
+    pitch:
+      "Mobile-first football (soccer) club management sim. A full 20-team league, deep tactics, a living transfer market, and season-by-season simulation. The Football Manager feel without the desktop bulk, playable on a commute.",
+    competitors: ["Football Manager Mobile", "Soccer Manager", "Top Eleven"],
+    subreddits: ["footballmanagergames", "WeAreTheChampions", "iosgaming", "AndroidGaming", "gamingsuggestions"],
+    keywords: [
+      "football manager", "fm mobile", "soccer management", "football management game",
+      "games like football manager", "management game", "recommend",
+    ],
+  },
+  esports: {
+    name: "Esports Simulator",
+    short: "Esports",
+    color: "#E86A8E",
+    pitch:
+      "An esports team-management sim heading to Steam. Run an org through an FPS match engine, a player transfer market, and a full tournament calendar. Scout talent, set strategies, and build a dynasty from open qualifiers to the world stage.",
+    competitors: ["Esports Life Tycoon", "Motorsport Manager", "Football Manager"],
+    subreddits: ["gamingsuggestions", "managementgames", "esports", "incremental_games", "SteamGameSwap"],
+    keywords: [
+      "esports manager", "esports sim", "team management game", "management sim",
+      "games like esports life", "steam management game", "recommend",
+    ],
+  },
+  motorsport: {
+    name: "Motorsports Manager",
+    short: "Motorsport",
+    color: "#FF7A45",
+    pitch:
+      "A fictional open-wheel racing team-management game. Own the strategy: live pit calls, long-term car development, and a full championship calendar. The tension of race day without needing a real-world license or a wiki open on the side.",
+    competitors: ["Motorsport Manager", "iGP Manager", "Golden Lap"],
+    subreddits: ["gamingsuggestions", "managementgames", "iosgaming", "AndroidGaming", "formula1"],
+    keywords: [
+      "motorsport manager", "racing management", "f1 management game",
+      "games like motorsport manager", "team management game", "management game", "recommend",
+    ],
+  },
+  crypto: {
+    name: "Crypto Startup",
+    short: "Crypto",
+    color: "#E0B84B",
+    pitch:
+      "A crypto-startup simulation game with 3D visuals. Bootstrap a token from a garage project to a market mover: ship product, survive the volatility, manage a team through booms and rug-pull-adjacent chaos. A satirical, systems-driven tycoon, not financial advice.",
+    competitors: ["AdVenture Capitalist", "Bitcoin Billionaire", "Universal Paperclips"],
+    subreddits: ["incremental_games", "gamingsuggestions", "iosgaming", "AndroidGaming", "tycoon"],
+    keywords: [
+      "crypto game", "startup simulator", "startup tycoon", "crypto tycoon",
+      "idle game", "incremental game", "recommend",
     ],
   },
 };
@@ -98,12 +153,34 @@ function matchesKeywords(post, keywords) {
   return keywords.some((k) => t.includes(k.toLowerCase()));
 }
 
+// The live-sweep drafting runs inside the Claude artifact runtime, which
+// exposes window.claude.complete(prompt) -> Promise<string>. That is the only
+// sanctioned way to reach a model from here; calling api.anthropic.com directly
+// from the browser fails on CORS and would leak a key. For unattended 24/7
+// coverage, run scout.py (the GitHub Actions engine) and point the FEED URL at
+// its leads.json instead.
+async function claudeComplete(prompt) {
+  if (!window.claude || typeof window.claude.complete !== "function") {
+    throw new Error(
+      "live drafting needs the Claude runtime — use the 24/7 FEED instead"
+    );
+  }
+  return window.claude.complete(prompt);
+}
+
+function pitchFor(g, gameId, wedge) {
+  return gameId === "deep_life" && wedge ? `${g.pitch} Its unique wedge: ${wedge}` : g.pitch;
+}
+
+function competitorLine(g) {
+  return g.competitors && g.competitors.length
+    ? `Honest games you can recommend before ours: ${g.competitors.join(", ")}.\n`
+    : "";
+}
+
 async function claudeEvaluate(gameId, candidates, wedge) {
   const g = GAMES[gameId];
-  const pitch =
-    gameId === "deep_life" && wedge
-      ? `${g.pitch} Its unique wedge: ${wedge}`
-      : g.pitch;
+  const pitch = pitchFor(g, gameId, wedge);
 
   const threads = candidates
     .map(
@@ -115,7 +192,7 @@ async function claudeEvaluate(gameId, candidates, wedge) {
   const prompt = `You help a solo indie game dev (Isac, Sweden, also runs a commercial diving company) participate authentically on Reddit. Never spammy.
 
 Our game: ${g.name}. ${pitch}
-
+${competitorLine(g)}
 ${REPLY_RULES}
 
 Evaluate these Reddit threads:
@@ -123,22 +200,9 @@ Evaluate these Reddit threads:
 ${threads}
 
 Respond with ONLY a JSON array, no markdown fences, one object per thread:
-[{"id":"...","score":<1-10 how valuable replying is; 10 = someone explicitly asking for a game exactly like ours; 1 = irrelevant or replying would look like spam>,"mentions_game":<bool>,"draft":"<the reply following every rule>"}]`;
+[{"id":"...","score":<1-10 how valuable replying is; 10 = someone explicitly asking for a game exactly like ours; 1 = irrelevant or replying would look like spam>,"reason":"<one short phrase on why this score>","mentions_game":<bool>,"draft":"<the reply following every rule>"}]`;
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-6",
-      max_tokens: 1000,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-  const data = await res.json();
-  const text = (data.content || [])
-    .filter((b) => b.type === "text")
-    .map((b) => b.text)
-    .join("\n");
+  const text = await claudeComplete(prompt);
   const clean = text.replace(/```json|```/g, "").trim();
   const start = clean.indexOf("[");
   const end = clean.lastIndexOf("]");
@@ -147,12 +211,11 @@ Respond with ONLY a JSON array, no markdown fences, one object per thread:
 
 async function claudeRegenerate(lead, wedge) {
   const g = GAMES[lead.game];
-  const pitch =
-    lead.game === "deep_life" && wedge ? `${g.pitch} Its unique wedge: ${wedge}` : g.pitch;
+  const pitch = pitchFor(g, lead.game, wedge);
   const prompt = `You help a solo indie game dev reply authentically on Reddit.
 
 Our game: ${g.name}. ${pitch}
-
+${competitorLine(g)}
 ${REPLY_RULES}
 
 Thread in r/${lead.sub}:
@@ -163,21 +226,8 @@ Previous draft (write something with a DIFFERENT angle, don't reuse its structur
 ${lead.draft}
 
 Respond with ONLY the new reply text, nothing else.`;
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-6",
-      max_tokens: 1000,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-  const data = await res.json();
-  return (data.content || [])
-    .filter((b) => b.type === "text")
-    .map((b) => b.text)
-    .join("\n")
-    .trim();
+  const text = await claudeComplete(prompt);
+  return (text || "").trim();
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -224,7 +274,8 @@ function SonarSweep() {
 export default function RedditScout() {
   const [leads, setLeads] = useState([]);
   const [handled, setHandled] = useState({});
-  const [settings, setSettings] = useState({ minScore: 6, wedge: "", feedUrl: "", enabled: { singularity: true, silicon: true, deep_life: true } });
+  const allEnabled = () => Object.fromEntries(Object.keys(GAMES).map((k) => [k, true]));
+  const [settings, setSettings] = useState({ minScore: 6, wedge: "", feedUrl: "", enabled: allEnabled() });
   const [syncing, setSyncing] = useState(false);
   const [lastSync, setLastSync] = useState(null);
   const [filter, setFilter] = useState("all");
@@ -248,7 +299,13 @@ export default function RedditScout() {
           const s = JSON.parse(r.value);
           if (s.leads) setLeads(s.leads);
           if (s.handled) setHandled(s.handled);
-          if (s.settings) setSettings((p) => ({ ...p, ...s.settings }));
+          if (s.settings)
+            setSettings((p) => ({
+              ...p,
+              ...s.settings,
+              // any game added since this state was saved defaults to ON
+              enabled: { ...allEnabled(), ...(s.settings.enabled || {}) },
+            }));
           if (s.lastScan) setLastScan(s.lastScan);
         }
       } catch (e) { /* first run — nothing saved yet */ }
@@ -313,6 +370,7 @@ export default function RedditScout() {
                 created: post.created_utc,
                 comments: post.num_comments,
                 score: ev.score,
+                reason: ev.reason || "",
                 mentions: !!ev.mentions_game,
                 draft: ev.draft,
               });
@@ -627,6 +685,11 @@ export default function RedditScout() {
                       )}
                     </div>
                     <h2 className="text-sm font-semibold leading-snug">{lead.title}</h2>
+                    {lead.reason && (
+                      <p className="font-mono text-xs mt-1 italic" style={{ color: C.mist }}>
+                        why: {lead.reason}
+                      </p>
+                    )}
                   </div>
                 </div>
 

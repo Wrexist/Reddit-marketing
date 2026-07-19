@@ -1,80 +1,223 @@
-# Reddit Scout config — edit freely, no code changes needed
+# Reddit Scout config — edit freely, no code changes needed.
+#
+# This is the single source of truth for the Python engine (scout.py).
+# The React UI (reddit-scout.jsx) carries a mirror of this catalog for its
+# live-sweep mode — if you add or change a game here, update GAMES there too.
 
-# Minimum relevance score (1-10, judged by Claude) to notify you
+# Minimum relevance score (1-10, judged by Claude) to notify you.
 min_score: 6
 
-# How far back to scan on each run (minutes). Match your cron interval.
+# How far back to scan on each run (minutes). Match your cron interval
+# (workflow runs every 2h = 120 min; 240 gives an overlap so nothing slips).
 lookback_minutes: 240
 
 games:
   singularity:
-    name: "Singularity Inc"
+    name: "Singularity"
     pitch: >
-      Premium AI-lab tycoon sim on iOS. Three-resource economy, prestige
-      system as paradigm shifts, 2.5D world. No ads, no timers, premium
-      one-time purchase. Live on the App Store.
+      Premium AI-compute tycoon / incremental game. You grow a single rented
+      server closet into a planet-scale compute cluster, running the
+      intelligence explosion: a three-resource economy with real tradeoffs and
+      a prestige system framed as paradigm shifts. One-time purchase, no ads,
+      no timers, no predatory IAP.
+    # Honest games to recommend BEFORE ours, so replies read as a real player's.
+    competitors:
+      - "Universal Paperclips"
+      - "Kittens Game"
+      - "A Dark Room"
     subreddits:
       - incremental_games
       - tycoon
       - iosgaming
+      - AndroidGaming
       - singularity
       - artificial
-      - ArtificialInteligence
     keywords:
-      - "idle game recommend"
-      - "tycoon game"
+      - "idle game"
+      - "incremental game"
+      - "tycoon"
       - "games like universal paperclips"
+      - "paperclips"
       - "ai game"
-      - "premium ios game"
-      - "no ads game"
+      - "agi game"
+      - "premium ios"
+      - "no ads"
+      - "recommend"
       - "intelligence explosion"
       - "recursive self-improvement"
 
   silicon:
     name: "Silicon: Tech Tycoon"
     pitch: >
-      Premium isometric tech-company tycoon on iOS ($8.99, cosmetic DLC only).
-      Parametric device engine: every device is generated from your spec
-      choices, no image assets. Deep management sim.
+      Premium isometric tech-company tycoon on iOS ($8.99, cosmetic DLC only,
+      no ads or timers). Signature feature: a parametric device engine, so every
+      phone or gadget is generated live from the player's spec choices instead
+      of fixed sprites. Deep management sim with R&D tradeoffs, supply chains,
+      and product lines.
+    competitors:
+      - "Game Dev Tycoon"
+      - "Software Inc"
+      - "Mad Games Tycoon 2"
     subreddits:
       - tycoon
       - BaseBuildingGames
       - managementgames
       - iosgaming
+      - AndroidGaming
       - incremental_games
     keywords:
       - "games like game dev tycoon"
-      - "tycoon recommend"
+      - "tycoon"
       - "management game"
       - "business sim"
-      - "premium mobile game"
+      - "premium mobile"
+      - "recommend"
+      - "capitalism lab"
+      - "sim game ios"
+      - "company simulator"
 
   deep_life:
     name: "Deep Life Simulator"
     pitch: >
-      Life simulator with deep consequence systems — choices compound across
-      decades. Positioned against BitLife on depth. [EDIT: add your wedge
-      here — the one system BitLife doesn't have.]
+      A life simulator positioned against BitLife on DEPTH: choices compound
+      across decades instead of ending when the event popup closes. 20+ real
+      career paths, a dynamic stock market you can actually build wealth in,
+      multi-generation family trees, and an underground economy for the players
+      who want the risky path. Mobile, built in Expo/TypeScript.
+    competitors:
+      - "BitLife"
+      - "InstLife"
+      - "Alter Ego"
     subreddits:
       - BitLifeApp
       - SimulationGames
       - gamingsuggestions
       - iosgaming
+      - AndroidGaming
     keywords:
-      - "games like bitlife"
-      - "bitlife but"
+      - "bitlife"
       - "life simulator"
-      - "life sim recommend"
-      - "bitlife boring"
+      - "life sim"
+      - "games like bitlife"
       - "bitlife alternative"
+      - "bitlife boring"
+      - "text based life"
+      - "recommend"
 
-# Playbook rules injected into every draft — do not remove
+  dynasty:
+    name: "Dynasty Manager"
+    pitch: >
+      Mobile-first football (soccer) club management sim. A full 20-team league,
+      deep tactics, a living transfer market, and season-by-season simulation —
+      the Football Manager feel without the desktop bulk, playable in a commute.
+    competitors:
+      - "Football Manager Mobile"
+      - "Soccer Manager"
+      - "Top Eleven"
+    subreddits:
+      - footballmanagergames
+      - WeAreTheChampions
+      - iosgaming
+      - AndroidGaming
+      - gamingsuggestions
+    keywords:
+      - "football manager"
+      - "fm mobile"
+      - "soccer management"
+      - "football management game"
+      - "games like football manager"
+      - "management game"
+      - "recommend"
+
+  esports:
+    name: "Esports Simulator"
+    pitch: >
+      An esports team-management sim heading to Steam. Run an org through an FPS
+      match engine, a player transfer market, and a full tournament calendar —
+      scout talent, set strategies, and build a dynasty from open qualifiers to
+      the world stage.
+    competitors:
+      - "Esports Life Tycoon"
+      - "Motorsport Manager"
+      - "Football Manager"
+    subreddits:
+      - gamingsuggestions
+      - managementgames
+      - esports
+      - incremental_games
+      - SteamGameSwap
+    keywords:
+      - "esports manager"
+      - "esports sim"
+      - "team management game"
+      - "management sim"
+      - "games like esports life"
+      - "steam management game"
+      - "recommend"
+
+  motorsport:
+    name: "Motorsports Manager"
+    pitch: >
+      A fictional open-wheel racing team-management game. Own the strategy:
+      live pit calls, long-term car development, and a full championship
+      calendar. The tension of race day without needing a real-world license or
+      a wiki open on the side.
+    competitors:
+      - "Motorsport Manager"
+      - "iGP Manager"
+      - "Golden Lap"
+    subreddits:
+      - gamingsuggestions
+      - managementgames
+      - iosgaming
+      - AndroidGaming
+      - formula1
+    keywords:
+      - "motorsport manager"
+      - "racing management"
+      - "f1 management game"
+      - "games like motorsport manager"
+      - "team management game"
+      - "management game"
+      - "recommend"
+
+  crypto:
+    name: "Crypto Startup"
+    pitch: >
+      A crypto-startup simulation game with 3D visuals. Bootstrap a token from a
+      garage project to a market mover — ship product, survive the volatility,
+      and manage a team through booms and rug-pull-adjacent chaos. A satirical,
+      systems-driven tycoon, not financial advice.
+    competitors:
+      - "AdVenture Capitalist"
+      - "Bitcoin Billionaire"
+      - "Universal Paperclips"
+    subreddits:
+      - incremental_games
+      - gamingsuggestions
+      - iosgaming
+      - AndroidGaming
+      - tycoon
+    keywords:
+      - "crypto game"
+      - "startup simulator"
+      - "startup tycoon"
+      - "crypto tycoon"
+      - "idle game"
+      - "incremental game"
+      - "recommend"
+
+# Playbook rules injected into every draft — do not remove. These are what keep
+# the account authentic and un-bannable. Read them before tuning anything.
 reply_rules: >
-  Rules for every draft: (1) Never include a link. (2) Answer the person's
-  actual question first with genuinely useful content; recommend 1-2 OTHER
-  games honestly before mentioning ours, and only mention ours if truly
-  relevant. (3) Disclose bias naturally: "I built this so I'm biased, but...".
-  (4) Write casually, lowercase-friendly, like talking to a friend. No
-  marketing language, no exclamation marks, no em-dashes. (5) Keep it under
-  120 words. (6) If our game is NOT genuinely relevant to the thread, say so
-  and draft a purely helpful reply with no product mention.
+  Rules for every draft: (1) NEVER include a link or URL of any kind. (2) Answer
+  the person's actual question first with genuinely useful, specific content. If
+  recommending games, honestly recommend 1-2 OTHER real games (use the provided
+  competitor list or better fits) before ours, and only mention ours if it truly
+  fits what they asked. (3) Disclose bias naturally when mentioning our game,
+  e.g. "i built this one so obviously biased, but". (4) Write casually like a
+  real redditor talking to a friend: lowercase is fine, plain words, no marketing
+  language, no exclamation marks, no em-dashes, no "game-changer" phrasing. Match
+  the tone of the subreddit. (5) Keep it under 110 words. (6) If our game is NOT
+  genuinely relevant, set mentions_game false and write a purely helpful reply
+  with zero product mention — those build the account and are valuable.

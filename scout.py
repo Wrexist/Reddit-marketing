@@ -30,7 +30,7 @@ CONFIG = yaml.safe_load((HERE / "config.yaml").read_text())
 STATE_FILE = HERE / "seen.json"
 LEADS_FILE = HERE / "leads.json"
 
-MODEL = "claude-sonnet-4-6"
+MODEL = "claude-sonnet-5"
 HOT_THRESHOLD = 8          # Telegram ping only for these
 LEAD_TTL_HOURS = 72        # drop leads older than this from leads.json
 MAX_LEADS = 100
@@ -63,20 +63,29 @@ def keyword_hit(text: str, keywords: list) -> bool:
 
 
 def evaluate(client, game: dict, post):
-    prompt = f"""You are helping a solo indie game dev do authentic, non-spammy
-Reddit participation. Here is a Reddit post from r/{post.subreddit.display_name}:
+    competitors = game.get("competitors") or []
+    comp_line = (
+        f"Honest games you can recommend before ours: {', '.join(competitors)}.\n"
+        if competitors
+        else ""
+    )
+    prompt = f"""You are helping a solo indie game dev (Isac, based in Sweden, who
+also runs a commercial diving company) do authentic, non-spammy Reddit
+participation. Here is a Reddit post from r/{post.subreddit.display_name}:
 
 TITLE: {post.title}
 BODY: {(post.selftext or "")[:2000]}
 
 Our game: {game["name"]}. {game["pitch"]}
-
+{comp_line}
 {CONFIG["reply_rules"]}
 
 Respond with ONLY a JSON object, no markdown fences:
 {{
   "score": <1-10, how valuable is it for us to reply. 10 = someone explicitly
    asking for a game exactly like ours. 1 = irrelevant or spammy to reply>,
+  "reason": "<one short phrase on why this score, e.g. 'directly asking for a
+   bitlife alternative' or 'off-topic meme thread'>",
   "mentions_game": <true if the draft should mention our game, false if a
    purely helpful reply is smarter here>,
   "draft": "<the reply, following every rule above>"
@@ -97,7 +106,10 @@ def main() -> None:
     reddit = praw.Reddit(
         client_id=os.environ["REDDIT_CLIENT_ID"],
         client_secret=os.environ["REDDIT_CLIENT_SECRET"],
-        user_agent="reddit-scout v2 (read-only monitor by u/your_username)",
+        user_agent=os.environ.get(
+            "REDDIT_USER_AGENT",
+            "reddit-scout v2 (read-only monitor by u/Wrexist)",
+        ),
     )
     reddit.read_only = True
     claude = anthropic.Anthropic()
@@ -135,6 +147,7 @@ def main() -> None:
                         "created": post.created_utc,
                         "comments": post.num_comments,
                         "score": result["score"],
+                        "reason": result.get("reason", ""),
                         "mentions": bool(result.get("mentions_game")),
                         "draft": result["draft"],
                     }
@@ -143,10 +156,12 @@ def main() -> None:
 
                     if lead["score"] >= HOT_THRESHOLD:
                         hot += 1
+                        why = f" — {lead['reason']}" if lead.get("reason") else ""
+                        tag = "" if lead["mentions"] else "\n(helpful-only reply, no product mention)"
                         telegram_send(
-                            f"🎯 HOT {lead['score']}/10 — {game['name']}\n"
+                            f"🎯 HOT {lead['score']}/10 — {game['name']}{why}\n"
                             f"r/{lead['sub']}: {lead['title']}\n"
-                            f"{lead['url']}\n\n"
+                            f"{lead['url']}{tag}\n\n"
                             f"DRAFT (edit before posting!):\n{lead['draft']}"
                         )
             except Exception as e:
