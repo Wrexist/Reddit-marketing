@@ -1,0 +1,80 @@
+# Reddit Scout config — edit freely, no code changes needed
+
+# Minimum relevance score (1-10, judged by Claude) to notify you
+min_score: 6
+
+# How far back to scan on each run (minutes). Match your cron interval.
+lookback_minutes: 240
+
+games:
+  singularity:
+    name: "Singularity Inc"
+    pitch: >
+      Premium AI-lab tycoon sim on iOS. Three-resource economy, prestige
+      system as paradigm shifts, 2.5D world. No ads, no timers, premium
+      one-time purchase. Live on the App Store.
+    subreddits:
+      - incremental_games
+      - tycoon
+      - iosgaming
+      - singularity
+      - artificial
+      - ArtificialInteligence
+    keywords:
+      - "idle game recommend"
+      - "tycoon game"
+      - "games like universal paperclips"
+      - "ai game"
+      - "premium ios game"
+      - "no ads game"
+      - "intelligence explosion"
+      - "recursive self-improvement"
+
+  silicon:
+    name: "Silicon: Tech Tycoon"
+    pitch: >
+      Premium isometric tech-company tycoon on iOS ($8.99, cosmetic DLC only).
+      Parametric device engine: every device is generated from your spec
+      choices, no image assets. Deep management sim.
+    subreddits:
+      - tycoon
+      - BaseBuildingGames
+      - managementgames
+      - iosgaming
+      - incremental_games
+    keywords:
+      - "games like game dev tycoon"
+      - "tycoon recommend"
+      - "management game"
+      - "business sim"
+      - "premium mobile game"
+
+  deep_life:
+    name: "Deep Life Simulator"
+    pitch: >
+      Life simulator with deep consequence systems — choices compound across
+      decades. Positioned against BitLife on depth. [EDIT: add your wedge
+      here — the one system BitLife doesn't have.]
+    subreddits:
+      - BitLifeApp
+      - SimulationGames
+      - gamingsuggestions
+      - iosgaming
+    keywords:
+      - "games like bitlife"
+      - "bitlife but"
+      - "life simulator"
+      - "life sim recommend"
+      - "bitlife boring"
+      - "bitlife alternative"
+
+# Playbook rules injected into every draft — do not remove
+reply_rules: >
+  Rules for every draft: (1) Never include a link. (2) Answer the person's
+  actual question first with genuinely useful content; recommend 1-2 OTHER
+  games honestly before mentioning ours, and only mention ours if truly
+  relevant. (3) Disclose bias naturally: "I built this so I'm biased, but...".
+  (4) Write casually, lowercase-friendly, like talking to a friend. No
+  marketing language, no exclamation marks, no em-dashes. (5) Keep it under
+  120 words. (6) If our game is NOT genuinely relevant to the thread, say so
+  and draft a purely helpful reply with no product mention.

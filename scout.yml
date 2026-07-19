@@ -1,0 +1,47 @@
+# .github/workflows/scout.yml
+# Runs every 2 hours. Commits leads.json so the Scout UI can pull it.
+# ubuntu-only, ~2 min jobs — no macOS runners (remember Dynasty Manager).
+#
+# The UI needs to fetch leads.json over the web:
+#   Easiest: make this repo PUBLIC (it contains only code + public Reddit
+#   data; your API keys live in Actions secrets, never in the repo).
+#   Feed URL: https://raw.githubusercontent.com/<user>/<repo>/main/leads.json
+#   Paste that URL into the Scout app's settings.
+
+name: reddit-scout
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install praw anthropic pyyaml requests
+      - run: python scout.py
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Commit leads + seen state
+        run: |
+          git config user.name "scout-bot"
+          git config user.email "scout@users.noreply.github.com"
+          git add leads.json seen.json || true
+          git diff --cached --quiet || git commit -m "sweep $(date -u +%FT%TZ)"
+          git push
